@@ -11,11 +11,37 @@
 
     <Button
         android:id="@+id/button_generate"
-        android:layout_width="150dp"
+        android:layout_width="200dp"
         android:layout_height="59dp"
-        android:layout_marginBottom="224dp"
+        android:layout_marginBottom="5dp"
         android:backgroundTint="#2A6F6A"
         android:text="Сгенерировать палитру"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/button_add_fav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/button_add_fav"
+        android:layout_width="160dp"
+        android:layout_height="59dp"
+        android:layout_marginBottom="5dp"
+        android:backgroundTint="#CC5D82"
+        android:text="Сохранить"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toTopOf="@+id/button_fav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/button_fav"
+        android:layout_width="160dp"
+        android:layout_height="59dp"
+        android:layout_marginBottom="85dp"
+        android:backgroundTint="#FF9800"
+        android:text="Сохранённые"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
@@ -23,59 +49,59 @@
 
     <View
         android:id="@+id/view4"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="312dp"
+        android:layout_width="82dp"
+        android:layout_height="350dp"
         android:background="#FFFFFF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.651"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <View
-        android:id="@+id/view5"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="216dp"
-        android:background="#FFFFFF"
-        android:foregroundTint="#9C27B0"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.277"
         app:layout_constraintStart_toEndOf="@+id/view3"
         app:layout_constraintTop_toTopOf="parent" />
 
     <View
+        android:id="@+id/view5"
+        android:layout_width="82dp"
+        android:layout_height="350dp"
+        android:background="#FFFFFF"
+        android:foregroundTint="#9C27B0"
+        app:layout_constraintStart_toEndOf="@+id/view4"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
         android:id="@+id/view1"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="216dp"
+        android:layout_width="82dp"
+        android:layout_height="350dp"
         android:background="#FFFFFF"
         android:foregroundTint="#3F51B5"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.208"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <View
         android:id="@+id/view2"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="312dp"
+        android:layout_width="82dp"
+        android:layout_height="350dp"
         android:background="#FFFFFF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.346"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/view1"
         app:layout_constraintTop_toTopOf="parent" />
 
     <View
         android:id="@+id/view3"
-        android:layout_width="70dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="216dp"
+        android:layout_width="82dp"
+        android:layout_height="350dp"
         android:background="#FFFFFF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/view2"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/paletteTitle"
+        android:layout_width="230dp"
+        android:layout_height="68dp"
+        android:layout_marginTop="20dp"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textColorHighlight="@color/white"
+        android:textColorHint="@color/white"
+        android:textColorLink="#FFFDFD"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/view4" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
