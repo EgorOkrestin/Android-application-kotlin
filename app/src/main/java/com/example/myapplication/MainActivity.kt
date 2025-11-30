@@ -10,6 +10,11 @@ import android.graphics.Color
 import android.view.View
 import android.widget.TextView
 import android.content.Intent
+import com.example.myapplication.data.PaletteDao
+import com.example.myapplication.data.PaletteEntity
+import androidx.lifecycle.lifecycleScope
+import android.widget.Toast
+import kotlinx.coroutines.launch
 
 import com.example.myapplication.network.ApiClient
 import com.example.myapplication.network.Palette
@@ -19,10 +24,18 @@ import retrofit2.Response
 
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var paletteDao: PaletteDao
+
+    private var currentColors: List<String> = emptyList()
+    private var currentTitle: String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        val db = (application as MyApp).database
+        paletteDao = db.paletteDao()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -30,9 +43,9 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val buttonGenerate: Button = findViewById(R.id.button_generate)     // Кнопка вызывает функцию, которая делает запрос
-        buttonGenerate.setOnClickListener {                                     // В результате получаем одну случайную палитру
-            loadRandomPalette { colors, title ->                                // Затем меняются цвета пяти элементов экрана
+        val buttonGenerate: Button = findViewById(R.id.button_generate)
+        buttonGenerate.setOnClickListener {
+            loadRandomPalette { colors, title ->
                 val views = listOf(
                     findViewById<View>(R.id.view1),
                     findViewById<View>(R.id.view2),
@@ -50,6 +63,9 @@ class MainActivity : AppCompatActivity() {
 
                 val paletteTitle = findViewById<TextView>(R.id.paletteTitle)
                 paletteTitle.text = title
+
+                currentColors = colors
+                currentTitle = title
             }
         }
 
@@ -57,6 +73,24 @@ class MainActivity : AppCompatActivity() {
         buttonFav.setOnClickListener {
             val intent = Intent(this, FavActivity::class.java)
             startActivity(intent)
+        }
+
+        val buttonAddFav: Button = findViewById(R.id.button_add_fav)
+        buttonAddFav.setOnClickListener {
+            if (currentColors.isNotEmpty()) {
+                val colorsString = currentColors.joinToString(",") // сохраняем список HEX через запятую
+                lifecycleScope.launch {
+                    paletteDao.insert(
+                        PaletteEntity(
+                            title = currentTitle,
+                            colors = colorsString
+                        )
+                    )
+                    Toast.makeText(this@MainActivity, "Палитра сохранена", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(this, "Сначала сгенерируйте палитру", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
